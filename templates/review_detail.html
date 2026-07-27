@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Article</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Promote to Event</h1>
+    <div class="review-container">
+        <div class="review-original">
+            <h4>Original article</h4>
+            <p>{{ article.summary|safe }}</p>
+            <a href="{{ article.link }}" target="_blank" rel="noopener">Read full article →</a>
+        </div>
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save & Publish Event</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Pending Articles</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Pending Articles ({{ articles|length }})</h1>
+    <div class="review-container">
+        {% for article in articles %}
+        <div class="review-card">
+            <span class="review-source">{{ article.get_source_display }}</span>
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.summary|truncatewords:30|safe }}</p>
+            <p class="popup-meta">{{ article.published_date|date:"M d, Y" }}</p>
+            <a href="{{ article.link }}" target="_blank" rel="noopener">Read original →</a>
+            <div class="review-actions">
+                <a href="{% url 'review_article' article.id %}" class="btn-promote">Review & Promote</a>
+                <a href="{% url 'dismiss_article' article.id %}" class="btn-dismiss">Not Relevant</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No pending articles. Run <code>python manage.py fetch_articles</code> to pull more.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

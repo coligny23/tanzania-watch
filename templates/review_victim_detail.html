@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Victim Record</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Promote to Event</h1>
+    <div class="review-container">
+        <div class="review-original">
+            <h4>Original record</h4>
+            <p><strong>{{ record.first_name }} {{ record.surname_initial }}</strong></p>
+            <p>Status: {{ record.get_status_display }}</p>
+            <p>Region: {{ record.region_name|default:"Unknown" }} &middot; Age: {{ record.age|default:"—" }}</p>
+            <a href="{{ record.detail_url }}" target="_blank" rel="noopener">View original record →</a>
+        </div>
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save & Publish Event</button>
+        </form>
+    </div>
+</body>
+</html>

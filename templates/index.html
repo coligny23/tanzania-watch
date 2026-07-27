@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tanzania Watch</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+    <h1>Tanzania <span>Watch</span></h1>
+    <div class="header-status">
+        <span class="status-dot"></span>
+        Live
+    </div>
+</header>
+<div id="map-container">
+    <div id="map"></div>
+    <div id="stats-panel">
+    <h4>Overview</h4>
+    <div class="stat-row stat-total">
+        <span>Total verified events</span>
+        <span id="stat-total">—</span>
+    </div>
+    <div id="casualty-stats"></div>
+    </div>
+    <div id="sidebar">
+        <div class="filter-group">
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+                <option value="">All Categories</option>
+                <option value="accident">Accident</option>
+                <option value="security">Security / Abduction</option>
+                <option value="protest">Protest / Civic Unrest</option>
+                <option value="natural_disaster">Natural Disaster</option>
+                <option value="health">Health / Disease</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="region-filter">Region</label>
+            <select id="region-filter">
+                <option value="">All Regions</option>
+            </select>
+        </div>
+    </div>
+    <div id="legend">
+        <h4>Category</h4>
+        <div class="legend-item"><span class="dot" style="background:#f39c12"></span> Accident</div>
+        <div class="legend-item"><span class="dot" style="background:#e74c3c"></span> Security / Abduction</div>
+        <div class="legend-item"><span class="dot" style="background:#9b59b6"></span> Protest / Civic Unrest</div>
+        <div class="legend-item"><span class="dot" style="background:#3498db"></span> Natural Disaster</div>
+        <div class="legend-item"><span class="dot" style="background:#1abc9c"></span> Health / Disease</div>
+        <div class="legend-item"><span class="dot" style="background:#7f8c8d"></span> Other</div>
+    </div>
+    
+</div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'js/map.js' %}"></script>
+</body>
+</html>

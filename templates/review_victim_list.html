@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Pending Victim Records</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Pending Victim Records ({{ records|length }})</h1>
+    <div class="review-container">
+        {% for record in records %}
+        <div class="review-card">
+            <span class="review-source">{{ record.get_status_display }}</span>
+            <h3>{{ record.first_name }} {{ record.surname_initial }}</h3>
+            <p>Region: {{ record.region_name|default:"Unknown" }} &middot; Age: {{ record.age|default:"—" }}</p>
+            <a href="{{ record.detail_url }}" target="_blank" rel="noopener">View original record →</a>
+            <div class="review-actions">
+                <a href="{% url 'review_victim_detail' record.id %}" class="btn-promote">Review & Promote</a>
+                <a href="{% url 'dismiss_victim_record' record.id %}" class="btn-dismiss">Not Relevant</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No pending victim records. Run <code>python manage.py fetch_victim_records</code> to pull more.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
