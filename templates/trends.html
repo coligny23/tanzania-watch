@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trends — Tanzania Watch</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Tanzania <span>Watch</span></h1>
+        <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 13px;">← Back to Map</a>
+    </header>
+
+    <div class="trends-container">
+        <h2>Extrajudicial Killings: Trends Over Time</h2>
+
+        <div class="data-notice">
+            <strong>Important:</strong> This chart shows two separate, independently-sourced datasets that measure different things. They are not directly comparable and should not be read as agreeing or disagreeing with each other.
+        </div>
+
+        <div class="chart-card">
+            <canvas id="trendsChart"></canvas>
+        </div>
+
+        <div class="source-explainer">
+            <div class="source-block">
+                <h4><span class="dot" style="background:#4a7fff"></span> NBS / Tanzania Police Force</h4>
+                <p>Official government-reported extrajudicial killing statistics, published annually by the National Bureau of Statistics in partnership with the Tanzania Police Force. This report explicitly credits government leadership for declining crime rates, so should be read as an official government account rather than independent verification.</p>
+            </div>
+            <div class="source-block">
+                <h4><span class="dot" style="background:#e74c3c"></span> Tanzania Watch (Documented Events)</h4>
+                <p>Casualties documented on this site through independent reporting (The Chanzo, Jambo TV) and crowdsourced, reviewed victim documentation (tanzaniamassacre.org), concentrated around the October 2025 election period. This reflects specific documented cases, not a comprehensive national count.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/trends.js' %}"></script>
+</body>
+</html>

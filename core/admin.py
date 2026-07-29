@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Region, Event, PendingArticle, PendingVictimRecord
+from .models import Region, Event, PendingArticle, PendingVictimRecord, YearlyStatistic
 
 
 @admin.register(Region)
@@ -25,3 +25,9 @@ class PendingArticleAdmin(admin.ModelAdmin):
 class PendingVictimRecordAdmin(admin.ModelAdmin):
     list_display = ('first_name', 'surname_initial', 'region_name', 'status', 'processed')
     list_filter = ('status', 'processed', 'region_name')
+
+@admin.register(YearlyStatistic)
+class YearlyStatisticAdmin(admin.ModelAdmin):
+    list_display = ('year', 'source', 'category', 'count')
+    list_filter = ('source', 'category')
+    ordering = ('year',)

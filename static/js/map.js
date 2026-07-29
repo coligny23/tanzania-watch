@@ -3,7 +3,7 @@ const map = L.map('map', { zoomControl: false }).setView([-6.369, 34.888], 6);
 L.control.zoom({ position: 'topright' }).addTo(map);
 
 // Base map tiles
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
     attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
     subdomains: 'abcd',
     maxZoom: 19
@@ -90,11 +90,13 @@ function loadEvents() {
 document.getElementById('category-filter').addEventListener('change', (e) => {
     filters.category = e.target.value;
     loadEvents();
+    loadStats();
 });
 
 document.getElementById('region-filter').addEventListener('change', (e) => {
     filters.region = e.target.value;
     loadEvents();
+    loadStats();
 });
 
 // Populate region dropdown dynamically from the API
@@ -122,7 +124,16 @@ const casualtyLabels = {
 };
 
 function loadStats() {
-    fetch('/api/stats/')
+    const query = buildQueryString();
+
+    const heading = document.getElementById('stats-heading');
+    const regionSelect = document.getElementById('region-filter');
+    const regionName = regionSelect.options[regionSelect.selectedIndex]?.text;
+    heading.textContent = (filters.region && regionName && regionName !== 'All Regions')
+        ? regionName
+        : 'Overview';
+
+    fetch(`/api/stats/?${query}`)
         .then(response => response.json())
         .then(data => {
             document.getElementById('stat-total').textContent = data.total_events;

@@ -5,7 +5,7 @@ from .models import Region, Event
 from .serializers import RegionSerializer, EventSerializer
 from django.shortcuts import render
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import PendingArticle, PendingVictimRecord
+from .models import PendingArticle, PendingVictimRecord, YearlyStatistic
 from .forms import EventReviewForm
 from .forms import EventReviewForm, VictimPromotionForm
 from datetime import date
@@ -107,6 +107,14 @@ def dismiss_victim_record(request, record_id):
 def event_stats(request):
     verified_events = Event.objects.filter(verified=True)
 
+    category = request.GET.get('category')
+    region = request.GET.get('region')
+
+    if category:
+        verified_events = verified_events.filter(category=category)
+    if region:
+        verified_events = verified_events.filter(region=region)
+
     category_counts = (
         verified_events.values('category')
         .annotate(count=Count('id'))
@@ -125,3 +133,18 @@ def event_stats(request):
         'by_category': list(category_counts),
         'by_casualty_status': list(casualty_counts),
     })
+
+@api_view(['GET'])
+def yearly_stats(request):
+    stats = YearlyStatistic.objects.all().order_by('year')
+    data = {}
+    for stat in stats:
+        if stat.category not in data:
+            data[stat.category] = {}
+        if stat.source not in data[stat.category]:
+            data[stat.category][stat.source] = []
+        data[stat.category][stat.source].append({'year': stat.year, 'count': stat.count})
+    return Response(data)
+
+def trends_view(request):
+    return render(request, 'trends.html')

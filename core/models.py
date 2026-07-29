@@ -97,3 +97,25 @@ class PendingVictimRecord(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.surname_initial} — {self.status}"
+
+class YearlyStatistic(models.Model):
+    SOURCE_CHOICES = [
+        ('nbs_police', 'NBS / Tanzania Police Force'),
+        ('tanzania_watch', 'Tanzania Watch (documented events)'),
+    ]
+    CATEGORY_CHOICES = [
+        ('murder', 'Murder'),
+        ('extrajudicial_killing', 'Extrajudicial Killing'),
+        ('abduction', 'Abduction'),
+    ]
+    year = models.IntegerField()
+    source = models.CharField(max_length=20, choices=SOURCE_CHOICES)
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
+    count = models.IntegerField()
+    source_url = models.URLField(max_length=500, blank=True)
+
+    class Meta:
+        unique_together = ('year', 'source', 'category')
+
+    def __str__(self):
+        return f"{self.year} - {self.get_source_display()} - {self.get_category_display()}: {self.count}"

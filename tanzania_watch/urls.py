@@ -16,13 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from core.views import map_view, review_list, review_article, dismiss_article, review_victim_list, review_victim_detail, dismiss_victim_record
+from core.views import map_view, review_list, review_article, dismiss_article, review_victim_list, review_victim_detail, dismiss_victim_record, trends_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('core.urls')),
     path('', map_view, name='map'),
     path('review/', review_list, name='review_list'),
+    path('trends/', trends_view, name='trends'),
     path('review/<int:article_id>/', review_article, name='review_article'),
     path('review/<int:article_id>/dismiss/', dismiss_article, name='dismiss_article'),
     path('review/victims/', review_victim_list, name='review_victim_list'),
