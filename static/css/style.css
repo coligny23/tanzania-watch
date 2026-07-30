@@ -441,3 +441,81 @@ header h1 span {
     pointer-events: none;
     z-index: 10;
 }
+
+.methodology-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 0 20px 40px;
+}
+
+.methodology-container h2 {
+    margin-bottom: 4px;
+}
+
+.lead {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.method-section {
+    margin-bottom: 24px;
+}
+
+.method-section h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.method-section p, .method-section li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.method-section ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+
+.method-section a {
+    color: var(--accent);
+}
+
+.api-code {
+    display: block;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    margin: 8px 0 16px;
+    overflow-x: auto;
+}
+
+.api-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.api-table th, .api-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.api-table th {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.api-table code {
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+}

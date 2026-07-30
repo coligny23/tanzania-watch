@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact — Tanzania Watch</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Tanzania <span>Watch</span></h1>
+        <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 13px;">← Back to Map</a>
+    </header>
+
+    <div class="methodology-container">
+        <h2>Contact & Corrections</h2>
+        <p class="lead">Spotted an inaccuracy, or have a source we should look into? Let us know.</p>
+
+        {% if submitted %}
+            <div class="data-notice">
+                <strong>Thank you.</strong> Your message has been received and will be reviewed.
+            </div>
+        {% endif %}
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+
+            <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                <label for="id_website">Leave this field blank</label>
+                {{ form.website }}
+            </div>
+            {{ form.form_rendered_at }}
+
+            {{ form.name.label_tag }} {{ form.name }}
+            {{ form.email.label_tag }} {{ form.email }}
+            {{ form.message.label_tag }} {{ form.message }}
+            {{ form.related_event_url.label_tag }} {{ form.related_event_url }}
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</body>
+</html>

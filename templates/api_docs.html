@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>API Documentation — Tanzania Watch</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Tanzania <span>Watch</span></h1>
+        <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 13px;">← Back to Map</a>
+    </header>
+
+    <div class="methodology-container">
+        <h2>API Documentation</h2>
+        <p class="lead">Tanzania Watch's data is freely available for journalists, researchers, and civic organizations. All endpoints are read-only and return JSON.</p>
+
+        <div class="data-notice">
+            <strong>Terms of use:</strong> This data is provided for research, journalism, and civic accountability purposes. Please attribute Tanzania Watch when publishing derived work, and review our <a href="/methodology/">methodology</a> before drawing conclusions — some data reflects documented reports, not comprehensive counts.
+        </div>
+
+        <div class="method-section">
+            <h3>Base URL</h3>
+            <code class="api-code">https://tanzania-watch.onrender.com/api/</code>
+        </div>
+
+        <div class="method-section">
+            <h3>GET /api/events/</h3>
+            <p>Returns all verified events. Supports filtering and search.</p>
+            <table class="api-table">
+                <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>category</code></td><td>string</td><td>Filter by category (e.g. <code>security</code>, <code>accident</code>)</td></tr>
+                <tr><td><code>region</code></td><td>integer</td><td>Filter by region ID</td></tr>
+                <tr><td><code>casualty_status</code></td><td>string</td><td>Filter by <code>killed</code>, <code>missing</code>, <code>wounded</code>, or <code>abducted</code></td></tr>
+                <tr><td><code>date_from</code></td><td>date (YYYY-MM-DD)</td><td>Only events on or after this date</td></tr>
+                <tr><td><code>date_to</code></td><td>date (YYYY-MM-DD)</td><td>Only events on or before this date</td></tr>
+                <tr><td><code>search</code></td><td>string</td><td>Full-text search across title and description</td></tr>
+            </table>
+            <p><strong>Example:</strong></p>
+            <code class="api-code">/api/events/?category=security&date_from=2025-10-01&date_to=2025-11-30</code>
+        </div>
+
+        <div class="method-section">
+            <h3>GET /api/regions/</h3>
+            <p>Returns all 30 Tanzanian regions with coordinates and boundary data.</p>
+        </div>
+
+        <div class="method-section">
+            <h3>GET /api/stats/</h3>
+            <p>Returns aggregate counts. Accepts the same <code>category</code> and <code>region</code> filters as above.</p>
+        </div>
+
+        <div class="method-section">
+            <h3>GET /api/yearly-stats/</h3>
+            <p>Returns year-by-year statistics, grouped by category and source (<code>nbs_police</code> or <code>tanzania_watch</code>). Used to power the <a href="/trends/">Trends</a> page.</p>
+        </div>
+
+        <div class="method-section">
+            <h3>Rate limits</h3>
+            <p>100 requests per hour per IP address for unauthenticated access. If you need higher volume for a research project, please <a href="/contact/">get in touch</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

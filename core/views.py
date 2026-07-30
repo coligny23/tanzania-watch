@@ -7,12 +7,16 @@ from django.shortcuts import render
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import PendingArticle, PendingVictimRecord, YearlyStatistic
 from .forms import EventReviewForm
-from .forms import EventReviewForm, VictimPromotionForm
+from .forms import EventReviewForm, VictimPromotionForm, ContactMessageForm
 from datetime import date
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.db.models import Count
 from .models import Event
+import time
+from django_filters import rest_framework as django_filters
+
+
 
 def map_view(request):
     return render(request, 'index.html')
@@ -22,11 +26,20 @@ class RegionViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = RegionSerializer
 
 
+class EventFilter(django_filters.FilterSet):
+    date_from = django_filters.DateFilter(field_name='date_occurred', lookup_expr='gte')
+    date_to = django_filters.DateFilter(field_name='date_occurred', lookup_expr='lte')
+
+    class Meta:
+        model = Event
+        fields = ['category', 'region', 'casualty_status']
+
+
 class EventViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Event.objects.filter(verified=True).select_related('region')
     serializer_class = EventSerializer
     filter_backends = [DjangoFilterBackend, SearchFilter]
-    filterset_fields = ['category', 'region']
+    filterset_class = EventFilter
     search_fields = ['title', 'description']
 
 def review_list(request):
@@ -148,3 +161,32 @@ def yearly_stats(request):
 
 def trends_view(request):
     return render(request, 'trends.html')
+
+def methodology_view(request):
+    return render(request, 'methodology.html')
+
+
+def contact_view(request):
+    if request.method == 'POST':
+        form = ContactMessageForm(request.POST)
+        if form.is_valid():
+            # Don't save the honeypot/timing fields to the database —
+            # they're validation-only, not part of the actual message.
+            contact_message = form.save(commit=False)
+            contact_message.save()
+            fresh_form = ContactMessageForm(initial={'form_rendered_at': time.time()})
+            return render(request, 'contact.html', {'form': fresh_form, 'submitted': True})
+        else:
+            # If it failed only due to spam checks, silently show a generic
+            # "thank you" anyway — don't tip off bots about what tripped it.
+            spam_only = set(form.errors.keys()).issubset({'website', 'form_rendered_at'})
+            if spam_only:
+                fresh_form = ContactMessageForm(initial={'form_rendered_at': time.time()})
+                return render(request, 'contact.html', {'form': fresh_form, 'submitted': True})
+    else:
+        form = ContactMessageForm(initial={'form_rendered_at': time.time()})
+
+    return render(request, 'contact.html', {'form': form, 'submitted': False})
+
+def api_docs_view(request):
+    return render(request, 'api_docs.html')

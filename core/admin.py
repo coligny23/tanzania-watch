@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import Region, Event, PendingArticle, PendingVictimRecord, YearlyStatistic
-
+from .models import ContactMessage
 
 @admin.register(Region)
 class RegionAdmin(admin.ModelAdmin):
@@ -31,3 +31,9 @@ class YearlyStatisticAdmin(admin.ModelAdmin):
     list_display = ('year', 'source', 'category', 'count')
     list_filter = ('source', 'category')
     ordering = ('year',)
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'submitted_at', 'resolved')
+    list_filter = ('resolved',)
+    search_fields = ('name', 'email', 'message')

@@ -119,3 +119,17 @@ class YearlyStatistic(models.Model):
 
     def __str__(self):
         return f"{self.year} - {self.get_source_display()} - {self.get_category_display()}: {self.count}"
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100, blank=True)
+    email = models.EmailField(blank=True)
+    message = models.TextField()
+    related_event_url = models.URLField(max_length=500, blank=True, help_text='Optional: link to the specific event/page this concerns')
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    resolved = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-submitted_at']
+
+    def __str__(self):
+        return f"{self.name or 'Anonymous'} — {self.submitted_at.strftime('%Y-%m-%d')}"

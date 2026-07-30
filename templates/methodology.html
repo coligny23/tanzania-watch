@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Methodology — Tanzania Watch</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Tanzania <span>Watch</span></h1>
+        <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 13px;">← Back to Map</a>
+    </header>
+
+    <div class="methodology-container">
+        <h2>Methodology</h2>
+        <p class="lead">How events get onto this map, and how much confidence to place in them.</p>
+
+        <div class="method-section">
+            <h3>1. Where events come from</h3>
+            <p>Tanzania Watch draws from three types of sources:</p>
+            <ul>
+                <li><strong>Independent news outlets</strong> — currently The Chanzo and Jambo TV, pulled automatically via their public RSS feeds.</li>
+                <li><strong>Crowdsourced, reviewed documentation</strong> — currently tanzaniamassacre.org, a registry of victims connected to the October 2025 election period.</li>
+                <li><strong>Official government statistics</strong> — the National Bureau of Statistics' annual Crime and Traffic Incidents Report, used on our <a href="/trends/">Trends</a> page for historical context.</li>
+            </ul>
+        </div>
+
+        <div class="method-section">
+            <h3>2. How an event gets verified</h3>
+            <p>News articles and victim records are automatically pulled into a private review queue — they are never published automatically. A human reviewer reads the original source, assigns a region and category, and confirms the event before it becomes visible on the public map. An event with the "Verified" flag has passed this human review step.</p>
+        </div>
+
+        <div class="method-section">
+            <h3>3. What we don't do</h3>
+            <ul>
+                <li>We do not independently investigate or fact-check claims beyond what our source material reports.</li>
+                <li>We do not editorialize on cause, blame, or political framing — we report what sources say happened, where, and when.</li>
+                <li>We do not merge our own documented events with official government statistics into a single number — these are shown side-by-side on the Trends page because they measure different things and often disagree.</li>
+            </ul>
+        </div>
+
+        <div class="method-section">
+            <h3>4. Limitations</h3>
+            <p>This map reflects what has been reported and reviewed — not necessarily everything that has happened. Coverage may be denser in regions with more active press or documentation efforts, and sparser elsewhere. Coordinates for events are placed at the region level unless a more specific location was reported in the original source.</p>
+        </div>
+
+        <div class="method-section">
+            <h3>5. Contact & corrections</h3>
+            <p>If you believe an event on this map is inaccurate, or you have a source we should review, please <a href="/contact/">get in touch</a>.</p>
+        </div>
+    </div>
+</body>
+</html>
